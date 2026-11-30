@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <defs>
+    <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f2f2e9"/>
+      <stop offset="1" stop-color="#dedfd3"/>
+    </linearGradient>
+    <linearGradient id="shelf" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#c5a77f"/>
+      <stop offset="1" stop-color="#927557"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="650" fill="url(#wall)"/>
+  <rect x="38" y="52" width="1124" height="524" rx="8" fill="#655c4c"/>
+  <rect x="55" y="68" width="1090" height="493" rx="3" fill="#e6e3d8"/>
+  <rect x="55" y="526" width="1090" height="35" fill="url(#shelf)"/>
+  <rect x="75" y="88" width="1050" height="11" rx="3" fill="#c2a782"/>
+  <rect x="75" y="508" width="1050" height="10" rx="3" fill="#a88c68"/>
+  <g stroke="#fff9" stroke-width="2">
+    <path d="M92 495V251q0-12 12-12h92q12 0 12 12v244z" fill="#77907a"/>
+    <path d="M222 495V214q0-11 11-11h112q11 0 11 11v281z" fill="#b67e5c"/>
+    <path d="M359 495V231q0-10 10-10h78q10 0 10 10v274z" fill="#778c9a"/>
+    <path d="M469 495V183q0-12 12-12h121q12 0 12 12v312z" fill="#af6558"/>
+    <path d="M615 495V236q0-10 10-10h90q10 0 10 10v269z" fill="#b59b63"/>
+    <path d="M741 495V199q0-12 12-12h112q12 0 12 12v296z" fill="#6d8d79"/>
+    <path d="M879 495V225q0-11 11-11h91q11 0 11 11v270z" fill="#9d7663"/>
+    <path d="M1001 495V245q0-10 10-10h95q10 0 10 10v250z" fill="#758694"/>
+  </g>
+  <g fill="#f3e7d2" opacity=".8">
+    <path d="M111 273h76v7h-76zm0 20h76v6h-76zm0 20h76v6h-76z"/>
+    <path d="M240 240h94v7h-94zm0 20h94v6h-94zm0 20h94v6h-94z"/>
+    <path d="M483 210h98v7h-98zm0 20h98v6h-98zm0 20h98v6h-98z"/>
+    <path d="M755 227h91v7h-91zm0 20h91v6h-91zm0 20h91v6h-91z"/>
+  </g>
+  <g fill="#000" opacity=".08">
+    <path d="M92 495h116v10H92zm130 0h134v10H222zm137 0h105v10H359zm110 0h145v10H469z"/>
+    <path d="M615 495h110v10H615zm126 0h134v10H741zm138 0h112v10H879zm122 0h115v10h-115z"/>
+  </g>
+</svg>

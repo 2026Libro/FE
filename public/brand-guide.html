@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#163F43" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
+  <title>LIBRO · 브랜드 디자인 가이드</title>
+  <style>
+    :root { font-family: var(--font-ui); color: #252d29; background: #f2f6f0; font-synthesis: none; }
+    * { box-sizing: border-box; } body { margin: 0; } main { max-width: 1120px; margin: auto; padding: 40px 28px 64px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; font-size: 12px; color: #66716a; }
+    a { color: #29372a; text-underline-offset: 4px; } a:focus-visible { outline: 2px solid #29372a; outline-offset: 4px; }
+    .sheet { overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 8px 40px #29372a08; margin-bottom: 24px; }
+    .hero { display: grid; grid-template-columns: 1.4fr 1fr; }
+    .identity { position: relative; min-height: 390px; padding: 36px; background: #29372a; color: #fff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .identity::after { position: absolute; width: 240px; height: 240px; right: -110px; bottom: -115px; border: 36px solid #eaff8d14; border-radius: 50%; content: ''; }
+    .label { margin: 0; font-size: 11px; letter-spacing: 2px; font-weight: 500; }
+    .identity .label { color: #cce0c7; } .lockup { display: flex; align-items: center; gap: 19px; margin-block: 38px; }
+    .lockup img { width: 76px; height: 76px; } .wordmark { font-size: 48px; font-weight: 750; letter-spacing: 4px; line-height: 1; }
+    .subtitle { margin-top: 10px; font-size: 10px; letter-spacing: 3px; color: #eaff8d; }
+    .identity h1 { margin: 0 0 12px; font-size: 21px; line-height: 1.6; font-weight: 500; letter-spacing: -.5px; }
+    .identity p:last-child { margin: 0; max-width: 340px; color: #cce0c7; font-size: 12px; line-height: 1.9; }
+    .swatches { display: grid; grid-template-rows: repeat(5, 1fr); }
+    .swatch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 28px; font-size: 12px; }
+    code { font: 11px ui-monospace, Consolas, monospace; }
+    .section { padding: 32px 36px; } .section h2 { margin: 12px 0 22px; font-size: 23px; letter-spacing: -.7px; color: #29372a; }
+    .section > p { color: #66716a; font-size: 13px; line-height: 1.9; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .type-row { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #e6ece8; }
+    .type-row small { color: #66716a; font-size: 10px; white-space: nowrap; }
+    .samples { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+    .button { display: inline-flex; min-height: 40px; align-items: center; padding: 0 18px; border-radius: 8px; font-size: 12px; background: #29372a; color: #fff; }
+    .button.secondary { color: #29372a; background: #fff; border: 1px solid #dfe7e3; }
+    .button.selected { color: #29372a; background: #eaff8d; }
+    .note { margin: 0; color: #66716a; font-size: 12px; line-height: 1.9; }
+    .badges { display: flex; flex-wrap: wrap; gap: 9px; margin: 20px 0; }
+    .badge { border-radius: 6px; padding: 7px 10px; font-size: 11px; }
+    .metric { border: 1px solid #bdcf93; background: #f8fbea; padding: 22px; border-radius: 15px; max-width: 280px; }
+    .metric p { margin: 0; color: #66716a; font-size: 12px; } .metric strong { display: block; font-size: 34px; color: #29372a; margin: 15px 0; font-variant-numeric: tabular-nums; }
+    .metric small { color: #66716a; font-size: 11px; }
+    footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #66716a; font-size: 11px; }
+    @media(max-width: 700px) { main { padding: 24px 16px; } .hero, .two { grid-template-columns: 1fr; } .identity { min-height: 360px; padding: 28px; } .section { padding: 28px; } .swatch { min-height: 66px; } .wordmark { font-size: 40px; } .two { gap: 24px; } }
+    @media print { main { padding: 0; } .sheet { box-shadow: none; break-inside: avoid; } .top a { display: none; } body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><span>2026 LIBRO / VISUAL IDENTITY 01</span><a href="/#inspection">대시보드 보기 ↗</a></div>
+  <section class="sheet hero" aria-label="브랜드와 색상">
+    <div class="identity">
+      <p class="label">SMART LIBRARY, QUIETLY CONNECTED.</p>
+      <div class="lockup"><div><div class="wordmark">LIBRO</div><div class="subtitle">LIBRARY ROBOT</div></div></div>
+      <div><h1>책을 읽는 로봇.<br />공간을 이해하는 도서관.</h1><p>부드러운 세이지, 가벼운 시트론, 파우더 블루.<br />로봇과 함께 일하는 편안한 작업 공간을 만듭니다.</p></div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" style="background:#cce0c7"><span>01 / Sage · 탐색 메뉴</span><code>#CCE0C7</code></div>
+      <div class="swatch" style="background:#eaff8d;color:#29372a"><span>02 / Citron · 주요 행동</span><code>#EAFF8D</code></div>
+      <div class="swatch" style="background:#f2f6f0"><span>03 / Canvas · 화면 배경</span><code>#F2F6F0</code></div>
+      <div class="swatch" style="background:#d5e0ec"><span>04 / Powder blue · 로봇 프로필</span><code>#D5E0EC</code></div>
+      <div class="swatch" style="background:#252d29;color:white"><span>05 / Ink · 본문</span><code>#252D29</code></div>
+    </div>
+  </section>
+  <section class="sheet section">
+    <p class="label">TYPOGRAPHY &amp; COMPONENTS</p><h2>차분하게 읽히고, 명확하게 움직이도록.</h2>
+    <div class="two"><div>
+      <div class="type-row"><strong style="font-size:24px;font-weight:500">서가 점검</strong><small>Title / 24 / 500</small></div>
+      <div class="type-row"><strong style="font-size:35px;font-weight:400">1,248</strong><small>Metric / 35 / 400</small></div>
+      <div class="type-row"><strong style="font-size:14px;font-weight:600">도서별 최신 관측 결과</strong><small>Section / 14 / 600</small></div>
+      <div class="type-row"><span style="font-size:12px">등록 위치와 마지막 관측을 확인합니다.</span><small>Body / 12 / 400</small></div>
+      <p class="note" style="margin-top:18px">영문·숫자는 Poppins, 한글은 SUIT.<br />프로젝트에 포함된 폰트로 글자 모양을 통일합니다.</p>
+    </div><div>
+      <div class="samples" aria-label="버튼 모양 예시"><span class="button">새 점검 요청 +</span><span class="button secondary">결과 새로고침</span><span class="button selected">▦ 서가 점검</span></div>
+      <p class="note">주요 행동은 시트론, 선택 메뉴는 어두운 원형 버튼.<br />밝은 강조 면 위에는 어두운 글자를 사용합니다.</p>
+      <div class="badges"><span class="badge" style="background:#e9faf2;color:#23865e">● 정상</span><span class="badge" style="background:#fff4e4;color:#a77129">● 오배가 의심</span><span class="badge" style="background:#f2edff;color:#8061ba">● 확인 필요</span><span class="badge" style="background:#fbeeed;color:#a74740">● 실패</span></div>
+      <p class="note">상태는 색상과 글자를 함께 표시합니다.<br />브랜드 강조색과 점검 판정의 의미를 구분합니다.</p>
+    </div></div>
+  </section>
+  <section class="sheet section"><p class="label">LAYOUT PRINCIPLES</p><h2>목록과 차트를 중심으로, 로봇은 가까이에.</h2><div class="two"><div class="metric"><p>점검한 도서 · 디자인 예시</p><strong>1,248 <span style="font-size:12px;font-weight:400">권</span></strong><small>시트론과 세이지로 정보의 리듬을 만듭니다.</small></div><div><p class="note">좁은 아이콘 메뉴 / 둥근 가로 도서 목록 / 중앙 2열 구성<br />원형 탐색 버튼 / 세로 요약 블록 / 블루 로봇 프로필<br /><br />목록·집계·최근 작업을 중앙에, 로봇 상태·활동 기록을 오른쪽에 배치합니다. 기존 검색·도서 상세·조치·재점검 동작을 유지합니다.</p></div></div></section>
+  <footer><span>LIBRO — SMART LIBRARY IDENTITY / 2026</span><span>브랜드 가이드 · 로컬 시연 프로젝트</span></footer>
+</main>
+</body>
+</html>
