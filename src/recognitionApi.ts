@@ -1,7 +1,35 @@
 import { provisionalShelfLevels, zoneCodes, zoneLabel } from './shelfClassification.ts'
+import { httpProblem } from './recognitionConnection.ts'
+import { imageDiagnostic, imageRequestInfo, imageResponseInfo, RecognitionImageError } from './recognitionImageError.ts'
 import { parseResult, parseSessions, parseShelves, parseHttpShelves, parseHttpShelf, parseHttpSessions, parseOrderCheck, parseObservation, type Detection, type RecognitionResult } from './recognition.ts'
 
-export type Source = { mode: 'sample' | 'http'; baseUrl: string; scenario: 'normal' | 'empty' | 'error' | 'image-error' }
+export type Source = { mode: 'sample' | 'http'; baseUrl: string; scenario: 'normal' | 'empty' | 'error' | 'image-error'; apiKey?: string }
+const ngrokHeaders = { 'ngrok-skip-browser-warning': 'true' }
+
+export async function fetchRecognitionImage(url: string, signal: AbortSignal, source?: Source): Promise<Blob> {
+  return (await fetchRecognitionImageResource(url, signal, source)).blob
+}
+
+export async function fetchRecognitionImageResource(url: string, signal: AbortSignal, source?: Source) {
+  let info = imageRequestInfo(url, source)
+  const headers: Record<string, string> = { ...ngrokHeaders, Accept: 'image/*' }
+  if (info.authSent && source?.apiKey) headers['X-API-Key'] = source.apiKey
+  try {
+    const response = await fetch(url, { signal, headers, cache: 'no-store', redirect: source?.apiKey ? 'error' : 'follow' })
+    info = imageResponseInfo(info, response, source?.apiKey)
+    if (!response.ok) throw new RecognitionImageError(imageDiagnostic(info, `IMAGE_HTTP_${response.status}`, `이미지 조회 실패 (HTTP ${response.status}). ${httpProblem(response.status, info.serverCode)}`, 'response'))
+    const blob = await response.blob()
+    info = { ...info, bytes: blob.size }
+    if (!blob.type.startsWith('image/')) throw new RecognitionImageError(imageDiagnostic(info, 'IMAGE_CONTENT_TYPE', '서버 응답이 이미지 형식이 아닙니다. HTML 경고 페이지 또는 JSON 오류 응답일 수 있습니다.', 'response'))
+    if (!blob.size) throw new RecognitionImageError(imageDiagnostic(info, 'IMAGE_EMPTY_FILE', '서버가 내용이 없는 이미지 파일을 반환했습니다.', 'response'))
+    return { blob, info }
+  } catch (error: unknown) {
+    if (signal.aborted || error instanceof RecognitionImageError) throw error
+    throw new RecognitionImageError(imageDiagnostic(info, info.httpStatus === null ? 'IMAGE_NETWORK_ERROR' : 'IMAGE_BODY_READ_ERROR', info.httpStatus === null
+      ? '이미지 서버 연결에 실패했습니다. 네트워크·CORS·리다이렉트 차단 가능성이 있으며 브라우저가 HTTP 상태와 세부 원인을 공개하지 않았습니다.'
+      : '서버 응답은 받았지만 이미지 파일을 끝까지 수신하지 못했습니다. 연결 중단 또는 파일 전송 오류를 확인하세요.', info.httpStatus === null ? 'request' : 'response'))
+  }
+}
 const shelves = zoneCodes.map(code => ({
   id: `${code}-01`, label: `${zoneLabel(code)} · ${code}-01 서가`,
   cells: Array.from({ length: provisionalShelfLevels }, (_, index) => ({
@@ -16,7 +44,7 @@ export function sampleResult(sessionId: string): RecognitionResult {
     { id: 'spine-4', bbox: { x: 469, y: 171, width: 145, height: 334 }, status: 'success', ocr: { title: '숲의 언어', callNumber: null, rawText: '숲의 언어' }, match: { bookId: 'COPY-004', title: '숲의 언어', callNumber: '481.5 박56ㅅ' }, confidence: null },
   ] }
 }
-async function request(source: Source, path: string, signal: AbortSignal): Promise<unknown> {
+export async function request(source: Source, path: string, signal: AbortSignal): Promise<unknown> {
   if (source.mode === 'sample') {
     await new Promise<void>((resolve, reject) => {
       if (signal.aborted) { reject(new DOMException('취소됨', 'AbortError')); return }
@@ -41,12 +69,12 @@ async function request(source: Source, path: string, signal: AbortSignal): Promi
   if (!/^https?:\/\//i.test(base) && !/^\/(?!\/)/.test(base)) throw new Error('API 기본 주소를 입력하세요. 예: /api 또는 https://서버주소/api')
   let response: Response
   try {
-    response = await fetch(`${base}${path}`, { signal, headers: { Accept: 'application/json' }, cache: 'no-store' })
+    response = await fetch(`${base}${path}`, { signal, headers: { ...ngrokHeaders, Accept: 'application/json', ...(source.apiKey ? { 'X-API-Key': source.apiKey } : {}) }, cache: 'no-store', redirect: source.apiKey ? 'error' : 'follow' })
   } catch (error) {
-    if (error instanceof TypeError) throw new Error('BE 서버에 연결하지 못했습니다. 서버 실행 여부, API 주소와 CORS 설정을 확인하세요.')
+    if (error instanceof TypeError) throw new Error('백엔드 서버에 연결하지 못했습니다. 서버 중단, 네트워크·DNS 문제 또는 CORS 차단 가능성이 있습니다. 브라우저 보안 정책상 정확한 원인은 확인할 수 없습니다. 네트워크와 서버 상태를 확인하세요.')
     throw error
   }
-  if (!response.ok) throw new Error(`API 조회 실패 (HTTP ${response.status}). 서버 주소와 접근 권한을 확인하세요.`)
+  if (!response.ok) throw new Error(httpProblem(response.status, response.headers.get('ngrok-error-code')))
   try {
     return await response.json()
   } catch (error) {

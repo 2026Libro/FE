@@ -14,6 +14,24 @@ body { background: #dfe8db; }
 .avatar { background: #f1f7ed; color: #3b553e; width: 32px; height: 32px; }
 .main-area { min-height: calc(100vh - 80px); margin-left: 76px; }
 .topbar { height: 70px; padding: 0 25px; border: 0; background: transparent; }
+/* Original LIBRO artwork; preserve its aspect ratio and colors. */
+.topbar-identity { display: flex; align-items: center; gap: 22px; min-width: 0; }
+.libro-logo-link { display: flex; align-items: center; flex-shrink: 0; border-radius: 4px; transform: translateY(8px); }
+.libro-logo { display: block; width: 108px; height: auto; }
+.topbar-identity .topbar-context { min-width: 0; padding-left: 22px; border-left: 1px solid #d6e0d2; }
+.topbar-identity .topbar-context strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-actions { flex-shrink: 0; }
+.topbar { gap: 16px; }
+@media (max-width: 760px) {
+  .topbar-identity { gap: 12px; }
+  .libro-logo { width: 88px; }
+  .topbar-identity .topbar-context { padding-left: 12px; }
+  .topbar-identity .topbar-context > span { display: none; }
+}
+@media (max-width: 520px) {
+  .topbar-identity { gap: 0; }
+  .topbar-identity .topbar-context { display: none; }
+}
 .topbar-context { color: #758071; font-size: 11px; } .topbar-context strong { color: #313b33; }
 .topbar-actions { gap: 12px; } .demo-pill { color: #586344; background: #eaff9b; border-radius: 20px; font-size: 9px; } .demo-pill i { background: #819e47; }
 .top-avatar { background: #e6ebdf; color: #424d42; }

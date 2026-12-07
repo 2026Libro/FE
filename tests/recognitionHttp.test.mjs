@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { parseHttpShelf, parseHttpShelves, parseHttpSessions, parseOrderCheck, parseObservation, boxPercent, identificationLabel, badgeLabel } from '../src/recognition.ts'
-import { recognitionApi } from '../src/recognitionApi.ts'
+import { fetchRecognitionImage, recognitionApi } from '../src/recognitionApi.ts'
 
 const fixture = name => JSON.parse(readFileSync(new URL(`./fixtures/recognition/${name}.json`, import.meta.url)))
 const fSession = 'SCAN-20261123052517-eacaec'
@@ -86,6 +86,7 @@ test('HTTP uses actual endpoints, encodes IDs, resolves API image origin, reload
       calls.push(url)
       assert.equal(options.signal, controller.signal)
       assert.equal(options.headers.Authorization, undefined)
+      assert.equal(options.headers['ngrok-skip-browser-warning'], 'true')
       assert.equal(options.cache, 'no-store')
       if (url.endsWith('/shelves/F%2F01')) return Response.json({ id: 'F/01', slots: [] })
       if (url.includes('/observations/')) {
@@ -112,6 +113,30 @@ test('HTTP uses actual endpoints, encodes IDs, resolves API image origin, reload
     await recognitionApi.result(source, rSession, controller.signal, 'R-01-01')
     assert.equal(calls.filter(url => url.endsWith('/order-check')).length, 2)
     assert.equal(calls.filter(url => url.includes('/verifications?')).length, 2)
+  } finally { globalThis.fetch = originalFetch }
+})
+
+test('image fetch bypasses ngrok, preserves cancellation and rejects errors and warning pages', async () => {
+  const originalFetch = globalThis.fetch
+  const controller = new AbortController()
+  try {
+    globalThis.fetch = async (url, options) => {
+      assert.equal(url, 'https://recognition.test/image')
+      assert.equal(options.signal, controller.signal)
+      assert.equal(options.headers['ngrok-skip-browser-warning'], 'true')
+      assert.equal(options.headers.Accept, 'image/*')
+      return new Response(new Blob(['image data'], { type: 'image/png' }))
+    }
+    const blob = await fetchRecognitionImage('https://recognition.test/image', controller.signal)
+    assert.equal(blob.type, 'image/png')
+    assert.equal(await blob.text(), 'image data')
+    globalThis.fetch = async () => new Response('not found', { status: 404 })
+    await assert.rejects(fetchRecognitionImage('/image', controller.signal), /HTTP 404/)
+    globalThis.fetch = async () => new Response('<html>ngrok warning</html>', { headers: { 'Content-Type': 'text/html' } })
+    await assert.rejects(fetchRecognitionImage('/image', controller.signal), /이미지 형식/)
+    globalThis.fetch = async (_url, { signal }) => { signal.throwIfAborted() }
+    controller.abort()
+    await assert.rejects(fetchRecognitionImage('/image', controller.signal), { name: 'AbortError' })
   } finally { globalThis.fetch = originalFetch }
 })
 
